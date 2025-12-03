@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Animated CV</title>
+    <style>
+        /* ---------- BODY & BACKGROUND ---------- */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(120deg, #1e3c72, #2a5298, #4d88ff);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1), transparent 40%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1), transparent 40%);
+                background-size: 200% 200%;
+                animation: bgOverlayShift 20s linear infinite;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+        @@keyframes bgShift {
+            0%
+
+        {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+
+        }
+
+        @@keyframes bgOverlayShift {
+            0%
+
+        {
+            background-position: 0% 0%, 100% 100%;
+        }
+
+        50% {
+            background-position: 100% 100%, 0% 0%;
+        }
+
+        100% {
+            background-position: 0% 0%, 100% 100%;
+        }
+
+        }
+
+        .title {
+            text-align: center;
+            font-size: 42px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #4db8ff, 0 0 30px #1a75ff;
+            animation: glowPulse 2s infinite alternate;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @@keyframes glowPulse {
+            from
+
+        {
+            text-shadow: 0 0 10px #66ccff;
+        }
+
+        to {
+            text-shadow: 0 0 25px #3399ff, 0 0 40px #0066ff;
+        }
+
+        }
+
+        .cv-content {
+            width: 90%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            box-shadow: 0 0 20px rgba(0, 140, 255, 0.3), 0 0 40px rgba(0, 100, 255, 0.2);
+            padding: 30px 40px;
+            color: #fff;
+            animation: tableAppear 1.5s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        @@keyframes tableAppear {
+            0%
+
+        {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        }
+
+        h2 {
+            margin-top: 0;
+            border-bottom: 2px solid #00aaff;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            color: #00bfff;
+            text-shadow: 0 0 10px #00bfff, 0 0 20px #0066ff;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+            .section ul {
+                list-style-type: none;
+                padding-left: 0;
+            }
+
+                .section ul li {
+                    margin-bottom: 10px;
+                    font-size: 18px;
+                    border-left: 3px solid #00aaff;
+                    padding-left: 10px;
+                    transition: color 0.3s ease;
+                }
+
+                    .section ul li:hover {
+                        color: #33ccff;
+                    }
+
+        /* Neon border effect for CV content box */
+        .cv-content::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 18px;
+            background: linear-gradient(270deg, #00aaff, #0040ff, #33ccff, #0066ff, #00ffaa, #006644, #004466, #00aaff);
+            background-size: 800% 800%;
+            animation: neonBorder 12s linear infinite;
+            z-index: -1;
+            filter: blur(10px);
+        }
+
+        @@keyframes neonBorder {
+            0%
+
+        {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .cv-content
+
+        {
+            padding: 20px 25px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <h1 class="title">Abdullah - ASP.NET Developer</h1>
+
+        <div class="cv-content">
+            <div class="section">
+                <h2>About Me</h2>
+                <p>Passionate software developer with 5+ years of experience building scalable web applications. Skilled in JavaScript, C#, and cloud technologies.</p>
+            </div>
+
+            <div class="section">
+                <h2>Skills</h2>
+                <ul>
+                    <li>JavaScript (ES6+), TypeScript</li>
+                    <li>C# / ASP.NET Core</li>
+                    <li>React & Vue.js</li>
+                    <li>Azure & AWS Cloud Services</li>
+                    <li>SQL & NoSQL Databases</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Experience</h2>
+                <ul>
+                    <li><strong>Senior Developer</strong> - TechCorp (2021 - Present)</li>
+                    <li><strong>Web Engineer</strong> - Web Solutions Inc. (2018 - 2021)</li>
+                    <li><strong>Junior Developer</strong> - Startup Labs (2016 - 2018)</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Education</h2>
+                <ul>
+                    <li>B.Sc. in Computer Science - Air University (2012 - 2016)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

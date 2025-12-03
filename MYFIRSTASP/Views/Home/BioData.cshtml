@@ -1,0 +1,347 @@
+﻿@{
+    ViewData["Title"] = "Bio Data";
+}
+
+<h2 class="title">Student Bio Data</h2>
+
+<div class="bio-wrapper">
+    <div class="logo">
+        <img src="~/images/png-removebg-preview.png" alt="Student" />
+    </div>
+
+    <div class="table-container">
+        <table class="bio-table">
+            <tr><td>Name</td><td>Abdullah</td></tr>
+            <tr><td>Father Name</td><td>M Shabbir</td></tr>
+            <tr><td>Address</td><td>Multan, Pakistan</td></tr>
+            <tr><td>Degree Program</td><td>BSCS</td></tr>
+            <tr><td>Semester</td><td>3rd</td></tr>
+            <tr><td>CGPA</td><td>3.0</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- Button to go to CV page -->
+<div style="margin-top: 40px; text-align:center;">
+    <a asp-controller="Home" asp-action="CV" class="cv-button">View Full CV</a>
+</div>
+
+<style>
+    /* ---------- CV BUTTON ---------- */
+    .cv-button {
+        display: inline-block;
+        padding: 14px 28px;
+        font-size: 20px;
+        color: #00bfff;
+        text-decoration: none;
+        border: 2px solid #00bfff;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(0, 191, 255, 0.4), 0 0 25px rgba(0, 150, 255, 0.3);
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+        .cv-button:hover {
+            background: rgba(0, 191, 255, 0.2);
+            color: #ffffff;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.6), 0 0 30px rgba(0, 150, 255, 0.5);
+        }
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298, #4d88ff);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@@keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---------- TITLE ---------- */
+.title {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 42px;
+    color: #ffffff;
+    text-shadow: 0 0 15px #4db8ff, 0 0 30px #1a75ff;
+    animation: glowPulse 2s infinite alternate;
+    letter-spacing: 2px;
+}
+
+@@keyframes glowPulse {
+    from { text-shadow: 0 0 10px #66ccff; }
+    to { text-shadow: 0 0 25px #3399ff, 0 0 40px #0066ff; }
+}
+
+/* ---------- FLEX WRAPPER (IMAGE + TABLE) ---------- */
+.bio-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* vertically centers table and image */
+    gap: 40px;           /* space between image and table */
+    padding: 50px;
+    flex-wrap: wrap;      /* responsive for smaller screens */
+}
+
+/* ---------- IMAGE ---------- */
+.logo img {
+    width: 220px;          /* slightly smaller for balance */
+    max-width: 35vw;       /* responsive */
+    border-radius: 12px;
+    filter: drop-shadow(0 0 20px rgba(0,150,255,0.7));
+    transition: 0.4s;
+}
+
+.logo img:hover {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 30px rgba(0,200,255,1));
+}
+
+/* ---------- TABLE ---------- */
+.table-container {
+    display: flex;
+    align-items: center;
+}
+
+.bio-table {
+    width: 380px;           /* smaller width for balance */
+    max-width: 45vw;        /* responsive */
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 140, 255, 0.3),
+                0 0 40px rgba(0, 100, 255, 0.2);
+    animation: tableAppear 1.5s ease-out;
+}
+
+@@keyframes tableAppear {
+    0% { opacity: 0; transform: scale(0.85); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.bio-table td {
+    padding: 16px 24px;
+    font-size: 20px;
+    border-bottom: 1px solid rgba(200, 220, 255, 0.3);
+    color: #ffffff;
+    transition: 0.3s ease;
+}
+
+.bio-table td:first-child {
+    font-weight: bold;
+    color: #cce6ff;
+}
+
+.bio-table tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.bio-table tr:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(0, 200, 255, 0.3),
+                0 0 25px rgba(0, 100, 255, 0.4);
+}
+
+/* ---------- NEON BORDER ---------- */
+.bio-table {
+    position: relative;
+}
+
+.bio-table::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 14px;
+    background: linear-gradient(45deg, #00aaff, #0040ff, #33ccff, #0066ff);
+    background-size: 300% 300%;
+    animation: neonBorder 6s linear infinite;
+    z-index: -1;
+}
+
+@@keyframes neonBorder {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+    /* ---------- BODY & BACKGROUND ---------- */
+    body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(120deg, #1e3c72, #2a5298, #4d88ff);
+        background-size: 400% 400%;
+        animation: bgShift 12s ease infinite;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    @@keyframes bgShift {
+        0%
+
+    {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+    }
+
+    /* ---------- TITLE ---------- */
+    .title {
+        text-align: center;
+        margin-top: 30px;
+        font-size: 42px;
+        color: #ffffff;
+        text-shadow: 0 0 15px #4db8ff, 0 0 30px #1a75ff;
+        animation: glowPulse 2s infinite alternate;
+        letter-spacing: 2px;
+    }
+
+    @@keyframes glowPulse {
+        from
+
+    {
+        text-shadow: 0 0 10px #66ccff;
+    }
+
+    to {
+        text-shadow: 0 0 25px #3399ff, 0 0 40px #0066ff;
+    }
+
+    }
+
+    /* ---------- FLEX WRAPPER (IMAGE + TABLE) ---------- */
+    .bio-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center; /* vertically centers table and image */
+        gap: 40px; /* space between image and table */
+        padding: 50px;
+        flex-wrap: wrap; /* responsive for smaller screens */
+    }
+
+    /* ---------- IMAGE ---------- */
+    .logo img {
+        width: 220px; /* slightly smaller for balance */
+        max-width: 35vw; /* responsive */
+        border-radius: 12px;
+        filter: drop-shadow(0 0 20px rgba(0,150,255,0.7));
+        transition: 0.4s;
+    }
+
+        .logo img:hover {
+            transform: scale(1.12);
+            filter: drop-shadow(0 0 30px rgba(0,200,255,1));
+        }
+
+    /* ---------- TABLE ---------- */
+    .table-container {
+        display: flex;
+        align-items: center;
+    }
+
+    .bio-table {
+        width: 380px; /* smaller width for balance */
+        max-width: 45vw; /* responsive */
+        border-collapse: collapse;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 140, 255, 0.3), 0 0 40px rgba(0, 100, 255, 0.2);
+        animation: tableAppear 1.5s ease-out;
+    }
+
+    @@keyframes tableAppear {
+        0%
+
+    {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    }
+
+    .bio-table td {
+        padding: 16px 24px;
+        font-size: 20px;
+        border-bottom: 1px solid rgba(200, 220, 255, 0.3);
+        color: #ffffff;
+        transition: 0.3s ease;
+    }
+
+        .bio-table td:first-child {
+            font-weight: bold;
+            color: #cce6ff;
+        }
+
+    .bio-table tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.10);
+    }
+
+    .bio-table tr:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.02);
+        box-shadow: 0 0 15px rgba(0, 200, 255, 0.3), 0 0 25px rgba(0, 100, 255, 0.4);
+    }
+
+    /* ---------- NEON BORDER ---------- */
+    .bio-table {
+        position: relative;
+    }
+
+        .bio-table::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 14px;
+            background: linear-gradient(45deg, #00aaff, #0040ff, #33ccff, #0066ff);
+            background-size: 300% 300%;
+            animation: neonBorder 6s linear infinite;
+            z-index: -1;
+        }
+
+    @@keyframes neonBorder {
+        0%
+
+    {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+    }
+</style>
